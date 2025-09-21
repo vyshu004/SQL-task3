@@ -1,0 +1,41 @@
+
+
+DROP TABLE IF EXISTS Customers;
+
+CREATE TABLE Customers (
+    CustomerID INT AUTO_INCREMENT PRIMARY KEY,
+    CustomerName VARCHAR(100),
+    Email VARCHAR(100),
+    CreatedAt DATETIME
+);
+
+INSERT INTO Customers (CustomerName, Email, CreatedAt) VALUES
+('Alice', 'alice@example.com', NOW()),
+('Bob', 'bob@example.com', NOW()),
+('Charlie', 'charlie@example.com', NOW());
+
+
+
+DROP TABLE IF EXISTS Customers;
+
+CREATE TABLE Customers (
+    CustomerID SERIAL PRIMARY KEY,
+    CustomerName VARCHAR(100),
+    Email VARCHAR(100),
+    CreatedAt TIMESTAMP
+);
+
+
+psql -U postgres -d targetdb -f customers_data.sql
+
+-- Count check
+SELECT COUNT(*) AS TotalRecords FROM Customers;
+
+-- Duplicate check
+SELECT Email, COUNT(*) 
+FROM Customers
+GROUP BY Email
+HAVING COUNT(*) > 1;
+
+-- Date range check
+SELECT MIN(CreatedAt) AS FirstRecord, MAX(CreatedAt) AS LastRecord FROM Customers;
